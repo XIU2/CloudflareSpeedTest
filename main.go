@@ -44,6 +44,8 @@ https://github.com/XIU2/CloudflareSpeedTest
         有效状态代码；HTTPing 延迟测速时网页返回的有效 HTTP 状态码，仅限一个；(默认 200 301 302)
     -cfcolo HKG,KHH,NRT,LAX,SEA,SJC,FRA,MAD
         匹配指定地区；IATA 机场地区码或国家/城市码，英文逗号分隔，仅 HTTPing 模式可用；(默认 所有地区)
+    -httping-url https://speed.cloudflare.com/
+        HTTPing 延迟测速专用地址；可指向官方 speed.cloudflare.com 节省 Worker 额度；(默认同 -url)
 
     -tl 200
         平均延迟上限；只输出低于指定平均延迟的 IP，各上下限条件可搭配使用；(默认 9999 ms)
@@ -88,6 +90,7 @@ https://github.com/XIU2/CloudflareSpeedTest
 	flag.BoolVar(&task.Httping, "httping", false, "切换测速模式")
 	flag.IntVar(&task.HttpingStatusCode, "httping-code", 0, "有效状态代码")
 	flag.StringVar(&task.HttpingCFColo, "cfcolo", "", "匹配指定地区")
+	flag.StringVar(&task.HttpingURL, "httping-url", "", "HTTPing测速专用地址（默认同 -url）")
 
 	flag.IntVar(&maxDelay, "tl", 9999, "平均延迟上限")
 	flag.IntVar(&minDelay, "tll", 0, "平均延迟下限")
