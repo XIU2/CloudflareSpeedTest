@@ -65,6 +65,9 @@ func (p *Ping) Run() utils.PingDelaySet {
 	}
 	if Httping {
 		utils.Cyan.Printf("开始延迟测速（模式：HTTP, 端口：%d, 范围：%v ~ %v ms, 丢包：%.2f)\n", TCPPort, utils.InputMinDelay.Milliseconds(), utils.InputMaxDelay.Milliseconds(), utils.InputMaxLossRate)
+		if HttpingURL != "" {
+			utils.Cyan.Printf("HTTPing 延迟测速专用地址: %s\n", HttpingURL)
+		}
 	} else {
 		utils.Cyan.Printf("开始延迟测速（模式：TCP, 端口：%d, 范围：%v ~ %v ms, 丢包：%.2f)\n", TCPPort, utils.InputMinDelay.Milliseconds(), utils.InputMaxDelay.Milliseconds(), utils.InputMaxLossRate)
 	}
