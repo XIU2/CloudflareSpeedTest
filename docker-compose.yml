@@ -39,8 +39,8 @@ services:
       GITHUB_BRANCH: ${GITHUB_BRANCH:-master}
       RESULT_PATH: ${RESULT_PATH:-result/result.txt}
 
-      # HTTPing 先按地区筛选；最终发布按 REGIONS 顺序输出，条数由 CFST_DN 决定
-      REGIONS: ${REGIONS:-HKG,NRT,SIN,SJC,LAX}
+      # 仅在 REGIONS 未设置时使用默认值；显式留空（REGIONS=）表示不筛地区
+      REGIONS: ${REGIONS-HKG,NRT,SIN,SJC,LAX}
 
       # 定时：5 段 cron 表达式。注意这里用的是 “-” 而不是 “:-”，
       # 因此把 .env 里的 CRON_SCHEDULE 留成空值即可让容器只跑一次后退出。
